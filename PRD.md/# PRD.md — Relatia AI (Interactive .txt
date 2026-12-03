@@ -1,0 +1,32 @@
+# PRD.md — Relatia AI (Interactive SQL & Database Schema Visualizer)
+
+## 1. Product Overview
+Relatia AI adalah aplikasi web interaktif berbasis AI yang mengubah deskripsi ide aplikasi dalam bahasa alami menjadi diagram relasi database (ERD) interaktif secara real-time, lengkap dengan kode SQL/Prisma siap pakai dan generator dummy data.
+
+## 2. Tech Stack (Strict)
+- **Framework:** Next.js 15 (App Router) + TypeScript
+- **Frontend Canvas:** `@xyflow/react` (React Flow) untuk node-based ERD interaktif
+- **Styling & UI:** Tailwind CSS + Shadcn UI + Framer Motion
+- **AI Engine:** Gemini API / Claude API (melalui Next.js Route Handlers `/api/generate-schema`)
+- **Database & Auth:** Supabase (untuk menyimpan proyek skema pengguna)
+- **Code Editor / Preview:** `@monaco-editor/react` atau `shiki` (untuk syntax highlighting SQL & Prisma)
+
+## 3. Core MVP Features
+1. **Prompt-to-Schema Generator:**
+   - Input bar melayang di bagian bawah layar tempat pengguna mengetik deskripsi sistem (contoh: "Aplikasi e-commerce dengan multi-vendor dan sistem voucher").
+   - AI mengembalikan struktur JSON berisi daftar `tables`, `columns` (nama, tipe data, PK/FK, nullable), dan `relations` (1-to-1, 1-to-Many, Many-to-Many).
+2. **Interactive ERD Canvas (Frontend Focus):**
+   - Setiap tabel dirender sebagai custom node yang bisa di-drag, di-zoom, dan dihubungkan secara visual.
+   - Klik pada tabel atau kolom untuk mengedit tipe data, menambah kolom baru, atau menghapus relasi secara manual.
+   - Fitur "Auto-Layout" (menggunakan `dagre` atau `elkjs`) agar posisi tabel otomatis rapi dan tidak bertumpuk.
+3. **Live Code & SQL Exporter (Side Drawer):**
+   - Panel geser di sisi kanan yang otomatis menerjemahkan diagram di kanvas menjadi kode **PostgreSQL DDL**, **MySQL**, atau **Prisma Schema**.
+   - Tombol "Generate Dummy Data" yang membuatkan query `INSERT INTO` realistis sesuai tipe data tabel.
+4. **Save & Share Project:**
+   - Pengguna dapat menyimpan kanvas skema ke akun mereka atau mengekspor diagram menjadi gambar PNG/SVG resolusi tinggi untuk dokumentasi.
+
+## 4. Agent Skills Execution Rules
+- Gunakan skill `concise-planning` saat memecah task pengembangan.
+- Gunakan skill `ui-ux-pro-max` saat merakit komponen kanvas, node tabel, dan panel kode.
+- Wajib jalankan `lint-and-validate` dan `systematic-debugging` setelah integrasi React Flow dan API AI selesai.
+-

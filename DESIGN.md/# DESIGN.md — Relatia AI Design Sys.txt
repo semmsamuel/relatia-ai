@@ -1,0 +1,31 @@
+# DESIGN.md — Relatia AI Design System
+
+## 1. Visual Identity & Aesthetic
+- **Concept:** Precision Engineering & Tactile Dark Canvas (terinspirasi dari Supabase Studio, Linear, dan Figma).
+- **Anti-Slop Rules (WAJIB DIPATUHI):**
+  - ❌ DILARANG menggunakan gradasi ungu-biru neon standar AI.
+  - ❌ DILARANG membuat kartu tabel dengan sudut terlalu bulat atau bayangan tebal (*heavy drop-shadow*).
+  - ✅ WAJIB menggunakan latar belakang kanvas bermotif titik (*dot grid pattern*) yang halus.
+  - ✅ WAJIB menggunakan *hairline border* (`1px solid`) untuk memisahkan setiap elemen.
+
+## 2. Color Tokens (Strict Hex)
+- **Canvas Background:** `#0A0A0C` dengan pola titik (`radial-gradient`) berwarna `#27272A` jarak `20px`.
+- **Node / Card Surface:** `#111114`
+- **Node Header (Table Title):** `#18181C` dengan garis pemisah bawah `1px solid #27272A`.
+- **Border Default:** `#27272A` | **Border Active/Selected:** `#3B82F6` (Electric Blue)
+- **Primary Accent (AI Action & Connectors):** `#3B82F6` (Blue 500)
+- **Key Indicators:**
+  - Primary Key (PK) Badge: `#F59E0B` (Amber 500 - ikon kunci kecil)
+  - Foreign Key (FK) Badge: `#8B5CF6` (Violet 500 - ikon tautan)
+- **Text Primary:** `#F4F4F5` | **Text Muted:** `#71717A`
+
+## 3. Typography
+- **UI Font:** `Inter` atau `Plus Jakarta Sans`
+- **Code & Data Type Font (Wajib):** `JetBrains Mono` (digunakan untuk nama kolom, tipe data seperti `VARCHAR(255)`, `UUID`, dan panel SQL).
+
+## 4. Layout Architecture
+- **Full-Viewport Canvas (`100vh` / `100vw`):** Kanvas mendominasi seluruh layar tanpa *scrollbar* halaman yang mengganggu.
+- **Floating Top Bar:** Berisi logo **Relatia AI**, judul proyek yang bisa diedit, tombol *Auto-Layout*, *Export SQL*, dan *Export Image*.
+- **Floating Bottom AI Prompt Bar:** Kotak input melayang di tengah bawah layar (`max-width: 640px`, efek blur halus `backdrop-blur-md bg-[#111114]/90`, border `1px solid #27272A`) lengkap dengan tombol *Generate* dan saran *prompt* cepat (*chips*).
+- **Collapsible Right Drawer:** Panel kode SQL/Prisma selebar `420px` yang muncul mulus dari kanan saat dibuka.
+-
